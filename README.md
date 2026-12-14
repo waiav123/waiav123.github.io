@@ -23,3 +23,4 @@ Entry point for a small network of static reference sites about AI subscription 
 - [Gemini region unavailable](https://waiav123.github.io/gemini-region-unavailable/) — region gates and supported entries
 
 Every site is static HTML with a sitemap, a canonical URL per page, and quoted official documentation where a figure is claimed.
+- [Who owns my subscription](https://waiav123.github.io/who-owns-my-subscription/) — which party bills, renews, refunds, and holds access

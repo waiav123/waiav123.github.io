@@ -1,33 +1,170 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<title>订阅手记 · 海外 AI 订阅国内支付指南</title>
-<meta name="description" content="海外 AI 订阅在国内怎么付款：ChatGPT Plus、Claude Pro、Gemini、Cursor 等 12 个产品的支付方式、价格与地区限制，以及付款失败、验证失败、会话过期等报错的排查顺序。2026 年 12 月实测。">
+<title>订阅手记 · 海外 AI 订阅国内支付与扣款问题索引</title>
+<meta name="description" content="海外 AI 订阅在国内怎么付款、为什么被拒、扣了钱没生效怎么办：把 ChatGPT Plus、Claude Pro、Gemini、Cursor 等产品的支付方式、价格、地区限制，以及付款失败、验证失败、重复扣款、订阅未生效这几类报错，按「谁收的钱、卡在哪一段、什么时候动手」三段拆开的索引页。">
 <link rel="canonical" href="https://waiav123.github.io/">
-</head><body>
-<h1>订阅手记：海外 AI 订阅国内支付指南</h1>
+<style>
+:root{--ink:#1b1f24;--mut:#5b6572;--line:#e3e7ec;--bg:#fbfcfd;--acc:#0b6bcb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.25)}
+a:hover{border-bottom-color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f2f5f8;font-weight:600}
+tbody tr:nth-child(even){background:#fff}
+.lead{font-size:17px;color:#2b333c}
+.mut{color:var(--mut);font-size:14px}
+.callout{border-left:3px solid var(--acc);background:#f4f8fd;padding:12px 16px;margin:18px 0}
+.callout.warn{border-left-color:#d98324;background:#fdf7ee}
+details{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 2px;font-size:15px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:6px 0}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"订阅手记","alternateName":"海外 AI 订阅国内支付与扣款问题索引","url":"https://waiav123.github.io/","inLanguage":["zh-CN","en"],"description":"海外 AI 订阅的付款方式、价格与地区限制，以及付款失败、验证失败、重复扣款、订阅未生效等问题的排查索引。","publisher":{"@type":"Organization","name":"订阅手记","url":"https://waiav123.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"海外 AI 订阅在国内到底怎么付款？","acceptedAnswer":{"@type":"Answer","text":"能走通的路只有三条：自有外卡、平台自带的第三方支付、以及代付。三条路的区别不在能不能成，而在出事之后谁受理：外卡走发卡行争议，第三方支付走该支付的争议流程，代付名义上钱是别人付的，争议权也随付款人走。所以先定走哪条，再谈怎么付。"}},
+{"@type":"Question","name":"为什么卡里有额度还是被拒？","acceptedAnswer":{"@type":"Answer","text":"被拒的原因通常不在额度，而在四件事：卡种不被受理、账单地址与发卡行记录不一致、发卡行风控拦截跨境订阅扣款、以及 3D Secure 验证没通过。这四件事的报错文案往往一样，只能靠逐项排除，不能靠换卡硬试。"}},
+{"@type":"Question","name":"扣了钱但订阅没生效，先做什么？","acceptedAnswer":{"@type":"Answer","text":"先看账单这一笔的状态是已入账还是预授权冻结，再看平台侧订单是否生成。冻结会自动释放，入账才是真扣款。两条都正常但权益没开，才算「扣了没生效」，处理顺序是先让平台重开权益，再谈退款。"}},
+{"@type":"Question","name":"取消订阅之后为什么还被扣了一次？","acceptedAnswer":{"@type":"Answer","text":"两种成因要分开：一是取消的是下一期续费，本期照常到期，这属于正常；二是网页直订和应用内购买是两份独立订阅，退了一份不动另一份。判断只看账单上有几笔扣款、几个不同商户名，不看哪个端还能打开。"}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>订阅手记：海外 AI 订阅的付款、被拒与扣款问题索引</h1>
 
-<p>主站在 <a href="/ai-sub-guide/">海外 AI 订阅国内支付指南（32 篇）</a>。</p>
+<p class="lead">这个站只回答三个问题：<b>钱怎么付出去、为什么被拒、扣了之后没生效怎么办。</b>所有页面按同一套口径写——先分清钱是被谁收走的，再看卡在哪一段，最后才是动作。不写「联系客服」这类等于没说的话，也不把厂商帮助页原文复述一遍。</p>
 
-<p>另有两个单主题站：<a href="https://waiav123.github.io/3ds-verify-failed/">3D Secure 验证失败</a> · <a href="https://waiav123.github.io/gemini-region-unavailable/">Gemini 地区不可用</a>。</p>
+<p>内容覆盖 ChatGPT Plus、Claude Pro、Claude Max、Gemini、Cursor、GitHub Copilot、Perplexity、Midjourney 等产品，按主题分成四组：怎么付款、买什么形态、出了事怎么办、按产品查。中文与英文分站写，各自打各自的语言词面，不做机器翻译互抄。</p>
 
-<h2>常被搜到的几篇</h2>
-<ul>
-  <li><a href="/ai-sub-guide/chatgpt-plus-region-price.html">ChatGPT Plus 哪个区最便宜：十个区实读价对照</a></li>
-  <li><a href="/ai-sub-guide/card-declined.html">Your card has been declined 怎么办：7 个原因按可能性排序</a></li>
-  <li><a href="https://waiav123.github.io/3ds-verify-failed/">3D Secure 验证失败：验证通过、扣款成功、订阅生效是三段</a></li>
-  <li><a href="/ai-sub-guide/claude-session-expired.html">Claude 会话已过期 请重新登录：哪个入口在报，哪些功能停了</a></li>
-  <li><a href="https://waiav123.github.io/gemini-region-unavailable/">Gemini 提示地区不可用：三种入口分开判断</a></li>
-  <li><a href="/ai-sub-guide/device-limit.html">此设备的付费账户数量已达上限：是什么，怎么解</a></li>
-  <li><a href="/ai-sub-guide/ai-sub-price-2026.html">2026 年 AI 订阅价格总表</a></li>
-  <li><a href="https://waiav123.github.io/3d-secure-failed/">3D Secure verification failed on a subscription (English, neutral diagnostic)</a></li>
-  <li><a href="https://waiav123.github.io/code-51-declined/">Card declined, code 51, on a subscription: what it means and when retrying is pointless (English)</a></li>
-  <li><a href="https://waiav123.github.io/card-declined-ai/">Card declined on an AI subscription: seven reasons and who owns each (English)</a></li>
-  <li><a href="https://waiav123.github.io/chatgpt-renewal-failed/">ChatGPT Plus renewal failed: what OpenAI publishes and what it does not (English)</a></li>
-  <li><a href="https://waiav123.github.io/claude-payment-declined/">Claude Pro payment declined: accepted methods and the address rule (English)</a></li>
-  <li><a href="https://waiav123.github.io/charged-but-not-activated/">Charged but the subscription is not activated: hold, wrong account, or failed posting (English)</a></li>
-</ul>
+<h2>先说结论：三个问题，三条路</h2>
 
-<p>全部内容按主题分成四组：怎么付款、买什么形态、出了事怎么办、按产品查。价格与政策以官方页面为准，内容更新于 2026 年 12 月。</p>
-</body></html>
+<p>绝大多数「付不了」的问题，卡在这三个位置之一。位置不同，能做的动作完全不同——这也是为什么同一个报错，有人换个浏览器就好了，有人换十张卡都没用。</p>
+
+<table>
+<thead>
+<tr><th>你遇到的现象</th><th>实际卡在哪一段</th><th>先做这一件</th></tr>
+</thead>
+<tbody>
+<tr><td>提交订单就报 declined，卡里有钱</td><td><b>授权段</b>：卡种、账单地址、发卡行风控、3D Secure 四选一</td><td>逐项排除，不要重复提交同一张卡；重复提交会把风控等级推高</td></tr>
+<tr><td>验证页面转圈、收到验证码但页面报错</td><td><b>验证段</b>：验证通过、扣款成功、订阅生效是三件独立的事</td><td>回平台看订单状态，验证失败不等于没扣款</td></tr>
+<tr><td>钱扣了，功能没开</td><td><b>入账段</b>：预授权冻结 vs 已入账，是两个东西</td><td>先看账单状态，冻结会自己释放，入账才要找平台重开权益</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<p><b>判断词只有一个：账单上的商户名。</b>它同时告诉你三件事——钱被谁收走、该找谁退、能不能在平台侧看到这份订阅。平台直收、应用商店代收、第三方支付代收，三种商户名对应三条完全不同的处理路径。</p>
+</div>
+
+<h2>按症状找页</h2>
+
+<p>下表按「你搜什么」排，不按我们的目录排。左列是常见搜法，右列是对应的那一篇，以及那篇真正给你的东西。</p>
+
+<table>
+<thead>
+<tr><th>你在搜</th><th>去这一篇</th><th>那篇给你什么</th></tr>
+</thead>
+<tbody>
+<tr><td>card declined / 卡被拒 / 错误代码 51</td><td><a href="/ai-sub-guide/card-declined.html">卡被拒的 7 个原因</a>（中文）· <a href="/card-declined-ai/">Card declined on an AI subscription</a>（英文）</td><td>按可能性排序的原因表，以及每个原因「谁有权限改」——有些只有发卡行能改，重试无意义</td></tr>
+<tr><td>3D Secure 验证失败 / 验证通过但没生效</td><td><a href="/3ds-verify-failed/">3DS 验证失败</a>（中文）· <a href="/3d-secure-failed/">3D Secure verification failed</a>（英文）</td><td>把「验证通过、扣款成功、订阅生效」拆成三段，每段各自的判定依据</td></tr>
+<tr><td>扣了钱但显示还是免费版</td><td><a href="/charged-after-free-trial/">Charged after the free trial</a>（英文，含免费试用转收费、续费提醒、账号锁定后的追款路径）</td><td>先定位商户名，再决定取消、退款还是走争议；含一个四轨对照表（卡 / 自动付款 / 银行扣款 / 商店）</td></tr>
+<tr><td>扣款成功但订阅没激活</td><td><a href="/charged-but-not-activated/">Charged but not activated</a>（英文）</td><td>冻结与入账的区别，以及三种「钱到了、东西没到」的成因</td></tr>
+<tr><td>续费失败 / 补付之后还是失败</td><td><a href="/ai-sub-guide/auto-renewal-failed.html">续费失败之后</a>（中文）· <a href="/chatgpt-renewal-failed/">ChatGPT Plus renewal failed</a>（英文）</td><td>重试时间窗、补付是否恢复自动续费、换卡为什么挡不住下一次扣款</td></tr>
+<tr><td>网页退了手机上还能用 / 取消后又被扣</td><td><a href="/ai-sub-guide/auto-renewal-failed.html#one-side-cancelled">在网页退了，手机上还能不能用</a></td><td>按「账单有几笔、几个商户名」区分「本期没用完」与「另一份订阅没退」</td></tr>
+<tr><td>订阅被降级成 Free</td><td><a href="/subscription-downgraded-to-free/">订阅变成免费版</a>（英文）· <a href="/ai-sub-guide/arrears-after-failed-renewal.html#downgrade-two-meanings">「降级」在三层里各指什么</a>（中文）</td><td>「降级」是动作名不是状态名：主动换档、付款失败过期、额度按低档给，三种表现不同</td></tr>
+<tr><td>苹果订阅在网页看不到 / 安卓订阅找不到</td><td><a href="/app-store-charged-twice/">App Store 重复扣款</a>（英文）· <a href="/apple-pay-subscription-failed/">Apple Pay 订阅付款失败</a>（英文）</td><td>为什么商店订阅在平台侧不可见，以及在哪里才退得掉</td></tr>
+<tr><td>这张卡不支持该货币 / 币种错误</td><td><a href="/currency-not-supported-card/">Currency not supported</a>（英文）</td><td>结算币种由谁决定，以及为什么改账单地址会改价格</td></tr>
+<tr><td>Gemini 提示地区不可用</td><td><a href="/gemini-region-unavailable/">Gemini 地区不可用</a>（中文）</td><td>三种入口（网页 / App / API）分开判断，地区判定依据不是 IP</td></tr>
+<tr><td>这个订阅到底归谁 / 谁在扣我的钱</td><td><a href="/who-owns-my-subscription/">Who owns my subscription</a>（英文）</td><td>按商户名反查订阅归属，含平台直收与商店代收的识别方法</td></tr>
+<tr><td>账单上有一笔不认识的扣款</td><td><a href="/billing-problem/">Billing problem</a>（英文）</td><td>从账单描述符反查商户，再决定取消还是争议</td></tr>
+<tr><td>2026 年各产品价格、哪个区便宜</td><td><a href="/ai-sub-guide/ai-sub-price-2026.html">AI 订阅价格总表</a> · <a href="/ai-sub-guide/chatgpt-plus-region-price.html">ChatGPT Plus 分区价格对照</a></td><td>逐区实读价，含税行与结算币种差异</td></tr>
+<tr><td>共享号 / 代充 / 虚拟卡能不能用</td><td><a href="/ai-sub-guide/shared-account-risk.html">共享账号的风险在哪</a> · <a href="/ai-sub-guide/virtual-card-ai.html">虚拟卡付款</a> · <a href="/ai-sub-guide/usdt-pay-subscription.html">用 USDT 付订阅</a></td><td>每种形态各自断在哪一步，以及出问题后争议权在谁手上</td></tr>
+</tbody>
+</table>
+
+<h2>全部站点清单</h2>
+
+<p>这些页面分在两个地方：<b>/ai-sub-guide/</b> 是中文主站（47 篇，按产品与症状双向索引），其余是单主题站（一中一英各打各的词面）。下表是完整清单，覆盖范围一栏写的是「这一站只解决什么」，避免你在几个站之间来回跳。</p>
+
+<table>
+<thead>
+<tr><th>地址</th><th>只解决这一件事</th><th>语种</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="/ai-sub-guide/">/ai-sub-guide/</a></td><td>中文主站：支付方式、价格分区、被拒排查、扣款后处理、按产品查（47 篇）</td><td>zh-CN</td></tr>
+<tr><td><a href="/charged-after-free-trial/">/charged-after-free-trial/</a></td><td>免费试用结束后被扣款：先定位商户，再决定取消 / 退款 / 争议；含账号被锁后的四轨追款路径</td><td>en</td></tr>
+<tr><td><a href="/charged-but-not-activated/">/charged-but-not-activated/</a></td><td>钱扣了但订阅没开：冻结、错账号、入账失败三种成因</td><td>en</td></tr>
+<tr><td><a href="/3ds-verify-failed/">/3ds-verify-failed/</a></td><td>3DS 验证失败：验证、扣款、生效三段拆开判断</td><td>zh-CN</td></tr>
+<tr><td><a href="/3d-secure-failed/">/3d-secure-failed/</a></td><td>同上，英文版，按英文词面组织</td><td>en</td></tr>
+<tr><td><a href="/card-declined-ai/">/card-declined-ai/</a></td><td>AI 订阅卡被拒：七个原因与各自的责任方</td><td>en</td></tr>
+<tr><td><a href="/code-51-declined/">/code-51-declined/</a></td><td>错误代码 51：含义、什么时候重试没意义</td><td>en</td></tr>
+<tr><td><a href="/chatgpt-renewal-failed/">/chatgpt-renewal-failed/</a></td><td>ChatGPT Plus 续费失败：官方写了什么、没写什么</td><td>en</td></tr>
+<tr><td><a href="/claude-payment-declined/">/claude-payment-declined/</a></td><td>Claude Pro 付款被拒：受理的支付方式与地址规则</td><td>en</td></tr>
+<tr><td><a href="/apple-pay-subscription-failed/">/apple-pay-subscription-failed/</a></td><td>Apple Pay 订阅付款失败：设备侧与商店侧的边界</td><td>en</td></tr>
+<tr><td><a href="/app-store-charged-twice/">/app-store-charged-twice/</a></td><td>App Store 重复扣款：两份订阅还是一笔重试</td><td>en</td></tr>
+<tr><td><a href="/currency-not-supported-card/">/currency-not-supported-card/</a></td><td>卡不支持该币种：结算币种由谁决定</td><td>en</td></tr>
+<tr><td><a href="/subscription-downgraded-to-free/">/subscription-downgraded-to-free/</a></td><td>订阅变成免费版：三种降级形态的区分</td><td>en</td></tr>
+<tr><td><a href="/who-owns-my-subscription/">/who-owns-my-subscription/</a></td><td>订阅归属反查：按商户名找收款方</td><td>en</td></tr>
+<tr><td><a href="/billing-problem/">/billing-problem/</a></td><td>账单上不认识的扣款：描述符反查路径</td><td>en</td></tr>
+<tr><td><a href="/gemini-region-unavailable/">/gemini-region-unavailable/</a></td><td>Gemini 地区不可用：三种入口分开判断</td><td>zh-CN</td></tr>
+</tbody>
+</table>
+
+<h2>这些页面共同的判断方法</h2>
+
+<p>不管点开哪一篇，用的都是同一套四步。写在首页，是因为很多人只看一篇就走了，而真正省时间的是这个顺序。</p>
+
+<ol>
+<li><b>先读账单，不读界面。</b>商户名 + 金额 + 日期三项，能同时定位收款方、订阅份数与计费周期。界面上写的「Free」「未订阅」只是某一端的呈现，账单才是发生了的事实。</li>
+<li><b>再定「谁有权限改」。</b>卡种、地址、风控在发卡行；订单状态、权益开放在平台；订阅份数在「创建它的那一层」。找错人问，问十次也不会有结果。</li>
+<li><b>然后看时限。</b>争议窗口、退款窗口、续费取消的提前量，都是硬数字且各渠道不同。超过窗口，剩下的只有协商，不再是流程。</li>
+<li><b>最后才动手。</b>顺序错了代价很大：先退款再重开权益，可能两头落空；先争议再取消，可能被判定为重复处理。</li>
+</ol>
+
+<div class="callout warn">
+<p><b>一条通用反例：</b>「换一张卡再试」几乎解决不了任何被拒问题，因为被拒的原因通常在卡之外。反过来它有两个副作用——把风控等级推高、以及在账单上留下多笔冻结记录，让后面判断「有几份订阅」变得困难。</p>
+</div>
+
+<h2>常见问题</h2>
+
+<details>
+<summary>海外 AI 订阅在国内到底怎么付款？</summary>
+<p>能走通的路只有三条：自有外卡、平台自带的第三方支付、以及代付。三条路的区别不在能不能成，而在出事之后谁受理：外卡走发卡行争议，第三方支付走该支付的争议流程，代付名义上钱是别人付的，争议权也随付款人走。所以先定走哪条，再谈怎么付。</p>
+</details>
+
+<details>
+<summary>为什么卡里有额度还是被拒？</summary>
+<p>被拒的原因通常不在额度，而在四件事：卡种不被受理、账单地址与发卡行记录不一致、发卡行风控拦截跨境订阅扣款、以及 3D Secure 验证没通过。这四件事的报错文案往往一样，只能靠逐项排除，不能靠换卡硬试。</p>
+</details>
+
+<details>
+<summary>扣了钱但订阅没生效，先做什么？</summary>
+<p>先看账单这一笔的状态是已入账还是预授权冻结，再看平台侧订单是否生成。冻结会自动释放，入账才是真扣款。两条都正常但权益没开，才算「扣了没生效」，处理顺序是先让平台重开权益，再谈退款。</p>
+</details>
+
+<details>
+<summary>取消订阅之后为什么还被扣了一次？</summary>
+<p>两种成因要分开：一是取消的是下一期续费，本期照常到期，这属于正常；二是网页直订和应用内购买是两份独立订阅，退了一份不动另一份。判断只看账单上有几笔扣款、几个不同商户名，不看哪个端还能打开。</p>
+</details>
+
+<footer>
+<p>订阅手记 · 全部内容按「谁收的钱、卡在哪一段、什么时候动手」三段组织。价格与政策以厂商官方页面为准，本页内容更新于 2026 年 12 月。中文主站 47 篇，英文单主题站按词面分站，不做机器翻译互抄。</p>
+</footer>
+</main>
+</body>
+</html>
